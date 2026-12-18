@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clover cup check</title>
+<style>
+@font-face{font-family:"League Spartan";src:url(fonts/LeagueSpartan-Bold.ttf);font-weight:700}
+@font-face{font-family:"Proxima Nova";src:url(fonts/ProximaNova-Regular.ttf);font-weight:400}
+@font-face{font-family:"Proxima Nova";src:url(fonts/ProximaNova-Semibold.ttf);font-weight:600}
+@font-face{font-family:"Proxima Nova";src:url(fonts/ProximaNova-Bold.ttf);font-weight:700}
+:root{--wave:#008C95;--sunny:#E07E3C;--foam:#DDF0EE;--fog:#EDECE8;--ink:#4C4C4E;--dark:#1E2426}
+*{box-sizing:border-box}
+body{margin:0;background:#F6F5F2;color:var(--dark);font-family:"Proxima Nova",system-ui,sans-serif}
+.page{max-width:1240px;margin:0 auto;padding:40px 32px 56px}
+h1{font-family:"League Spartan",sans-serif;font-size:30px;margin:0 0 6px}
+.lede{margin:0 0 32px;color:var(--ink);font-size:16px;max-width:760px;line-height:1.45}
+.row{display:flex;gap:36px;flex-wrap:wrap;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:14px;width:340px}
+.cap{font-weight:700;font-size:15px}
+.capnote{font-size:14px;color:var(--ink);line-height:1.4;margin-top:-8px}
+/* Flex device frame */
+.device{width:340px;height:640px;border-radius:34px;background:#222;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.screen{width:100%;height:100%;border-radius:22px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.bar{height:26px;background:#f2f2f2;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:11px;color:#777}
+.body{flex:1;display:flex;flex-direction:column;padding:26px 22px 22px;gap:20px}
+.badge{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--wave);letter-spacing:.02em}
+.badge i{width:18px;height:18px;border-radius:50%;background:var(--wave);display:inline-block}
+.title{font-family:"League Spartan",sans-serif;font-size:32px;line-height:1.05;margin:0;white-space:nowrap}
+.sub{font-size:17px;line-height:1.4;color:var(--ink);margin:0}
+.counts{display:flex;flex-direction:column;border:2px solid var(--fog);border-radius:14px;overflow:hidden}
+.counts div{display:flex;justify-content:space-between;align-items:baseline;padding:14px 18px;font-size:20px;font-weight:600}
+.counts div+div{border-top:2px solid var(--fog)}
+.counts b{font-family:"League Spartan",sans-serif;font-size:34px}
+.short{background:#FCEFE6}
+.short b{color:var(--sunny)}
+.ok b{color:var(--wave)}
+.spacer{flex:1}
+.btn{height:68px;border:0;border-radius:14px;font:700 22px "Proxima Nova",sans-serif;width:100%}
+.primary{background:var(--wave);color:#fff}
+.quiet{background:transparent;color:var(--ink);height:48px;font-size:18px;font-weight:600}
+.hold{position:relative;overflow:hidden;background:#fff;color:#B3261E;border:2px dashed #B3261E;height:52px;font-size:17px;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none}
+.hold::before{content:"";position:absolute;inset:0;width:0;background:#F6D3CF}
+.hold.on::before{width:100%;transition:width 1s linear}
+.hold span{position:relative;display:inline-flex;align-items:center;gap:8px}
+.hold svg{width:20px;height:20px;flex:none}
+.hold.done{background:#B3261E;border-style:solid;color:#fff}
+.hold.done::before{background:#B3261E}
+.done{align-items:center;justify-content:center;text-align:center}
+.check{width:96px;height:96px;border-radius:50%;background:var(--wave);display:flex;align-items:center;justify-content:center}
+.check svg{width:52px;height:52px}
+.notes{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1100px}
+.notes h2{font-family:"League Spartan",sans-serif;font-size:20px;margin:0 0 10px}
+.notes ul{margin:0;padding-left:20px;line-height:1.5;font-size:15px}
+.notes li+li{margin-top:6px}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Clover cup check</h1>
+  <p class="lede">This is the screen the Flex shows when the bartender presses Pay and the order has fewer USEFULL cups scanned than beers. When the counts match, the Flex goes straight to the pre-auth and the customer never sees a USEFULL screen. For CCC-3409, Clover app prod MVP.</p>
+
+  <div class="row">
+    <div class="col">
+      <div class="cap">No cups scanned</div>
+      <div class="capnote">2 beers on the order, no cups scanned yet.</div>
+      <div class="device"><div class="screen">
+        <div class="bar"><span>12:41</span><span>USEFULL</span></div>
+        <div class="body">
+          <div class="badge"><i></i>USEFULL cups</div>
+          <h2 class="title">Scan 2 cups</h2>
+          <p class="sub">Scan each cup before you take payment.</p>
+          <div class="counts">
+            <div><span>Beers</span><b>2</b></div>
+            <div class="short"><span>Cups scanned</span><b>0</b></div>
+          </div>
+          <div class="spacer"></div>
+          <button class="btn primary">Scan cup</button>
+          <button class="btn hold"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 21h20L12 3z"/><path d="M12 10v5"/><path d="M12 18.2v.1"/></svg><b style="font-weight:700">Hold to skip scanning</b></span></button>
+          <button class="btn quiet">Back to order</button>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="col">
+      <div class="cap">One cup short</div>
+      <div class="capnote">2 beers on the order, 1 cup scanned.</div>
+      <div class="device"><div class="screen">
+        <div class="bar"><span>12:41</span><span>USEFULL</span></div>
+        <div class="body">
+          <div class="badge"><i></i>USEFULL cups</div>
+          <h2 class="title">Scan 1 more cup</h2>
+          <div class="counts">
+            <div><span>Beers</span><b>2</b></div>
+            <div class="short"><span>Cups scanned</span><b>1</b></div>
+          </div>
+          <div class="spacer"></div>
+          <button class="btn primary">Scan cup</button>
+          <button class="btn hold"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 21h20L12 3z"/><path d="M12 10v5"/><path d="M12 18.2v.1"/></svg><b style="font-weight:700">Hold to skip scanning</b></span></button>
+          <button class="btn quiet">Back to order</button>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="col">
+      <div class="cap">Last cup scanned</div>
+      <div class="capnote">Shown for a second before the pre-auth opens.</div>
+      <div class="device"><div class="screen">
+        <div class="bar"><span>12:41</span><span>USEFULL</span></div>
+        <div class="body done">
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h2 class="title">All cups scanned</h2>
+          <div class="counts" style="width:100%">
+            <div><span>Beers</span><b>2</b></div>
+            <div class="ok"><span>Cups scanned</span><b>2</b></div>
+          </div>
+          <p class="sub">Opening payment</p>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <div>
+      <h2>How it works</h2>
+      <ul>
+        <li>The bartender rings up beers in Register as usual and scans each cup into the order.</li>
+        <li>When they press Pay, our app compares the number of beers with the number of cups scanned.</li>
+        <li>If there are fewer cups, the Flex shows this screen instead of the payment screen. Scan cup opens the Flex's built-in scanner, and the count goes up with each scan.</li>
+        <li>When the counts match, the Flex goes straight to the pre-auth. We're removing the payment method screen, so there's no extra tap.</li>
+        <li>Back to order returns to Register so the bartender can fix the order, for example by removing a beer.</li>
+        <li>Hold to skip scanning goes to the pre-auth without cups. The bartender has to hold it for one second, so a brush of the thumb won't skip. It's there for when a cup won't scan, the scanner fails, or the stand runs out of USEFULL cups. Every skip is saved on the order so we can see how often it happens. Try holding it on this page.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Open questions</h2>
+      <ul>
+        <li>Scan cup opens the Flex's scanner from our app (Clover's BarcodeScanner in the SDK). Nikita should confirm on a Flex that the scan comes back to our app while Register has the order open.</li>
+        <li>Which items count as beers? At launch it's the 16 oz draft. Do cans or soda in USEFULL cups count later?</li>
+        <li>What happens if more cups are scanned than beers? I'd let the payment go ahead and only hold for the beers.</li>
+        <li>Does the bartender see this screen, or the customer? I've written it for the bartender, because the bartender presses Pay.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.hold').forEach(b=>{
+  let t;const label=b.querySelector('b');
+  const stop=()=>{clearTimeout(t);if(!b.classList.contains('done'))b.classList.remove('on')};
+  b.addEventListener('pointerdown',()=>{if(b.classList.contains('done'))return;b.classList.add('on');
+    t=setTimeout(()=>{b.classList.add('done');label.textContent='Opening payment';
+      setTimeout(()=>{b.classList.remove('on','done');label.textContent='Hold to skip scanning'},1800)},1000)});
+  ['pointerup','pointerleave','pointercancel'].forEach(e=>b.addEventListener(e,stop));
+});
+</script>
+</body>
+</html>
